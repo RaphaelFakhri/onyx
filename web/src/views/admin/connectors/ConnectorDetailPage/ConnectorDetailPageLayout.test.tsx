@@ -323,11 +323,11 @@ describe("connector page layout edges", () => {
       )
     );
 
+    // The panel's feed refetches without the span. Counted before the click, since the refetch can land before the click resolves.
+    const before = runsQueries().length;
     await user.click(
       screen.getByRole("tab", { name: "Connector Configurations" })
     );
-    // The panel's feed refetches without the span.
-    const before = runsQueries().length;
     await waitFor(() => expect(runsQueries().length).toBeGreaterThan(before));
     expect(
       runsQueries()
